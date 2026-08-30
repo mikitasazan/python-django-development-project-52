@@ -2,6 +2,19 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+from pathlib import Path
+
+
+def use_project_python():
+    """Run management commands with the project's uv environment."""
+    project_root = Path(__file__).resolve().parent
+    candidates = (
+        project_root / ".venv" / "bin" / "python",
+        project_root.parent / ".venv" / "bin" / "python",
+    )
+    project_python = next((path for path in candidates if path.exists()), None)
+    if project_python and Path(sys.executable).resolve() != project_python.resolve():
+        os.execv(str(project_python), [str(project_python), *sys.argv])
 
 
 def main():
@@ -19,4 +32,5 @@ def main():
 
 
 if __name__ == '__main__':
+    use_project_python()
     main()
