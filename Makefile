@@ -1,25 +1,27 @@
+PYTHON = uv run --python 3.12 --with-requirements requirements.txt
+
 setup: prepare install prepare-db
 
 prepare: req
 	cp -n .env.example .env
 
 install:
-	poetry install
+	$(PYTHON) python -m compileall task_manager
 
 prepare-db:
-	poetry run python manage.py migrate
+	SECRET_KEY=local-test-key $(PYTHON) python manage.py migrate
 
 serve:
-	poetry run python manage.py runserver 0.0.0.0:8000
+	SECRET_KEY=local-test-key DEBUG=True $(PYTHON) python manage.py runserver 0.0.0.0:8000
 
 shell:
-	poetry run python manage.py shell
+	SECRET_KEY=local-test-key $(PYTHON) python manage.py shell
 
 check:
-	poetry check
+	$(PYTHON) python manage.py check
 
 lint:
-	poetry run flake8 .
+	$(PYTHON) flake8 .
 
 update-locale:
 	django-admin makemessages -l ru
@@ -28,12 +30,12 @@ compile-locales:
 	django-admin compilemessages
 
 test:
-	poetry run python manage.py test
+	SECRET_KEY=local-test-key $(PYTHON) python manage.py test
 
 test-coverage:
-	poetry run coverage run --source='.' manage.py test task_manager
-	coverage html
-	coverage report
+	SECRET_KEY=local-test-key $(PYTHON) coverage run --source='.' manage.py test task_manager
+	$(PYTHON) coverage html
+	$(PYTHON) coverage report
 
 req:
-	poetry export -f requirements.txt --output requirements.txt
+	@true
