@@ -1,38 +1,31 @@
 # Менеджер задач (Python)
 
-[![hexlet-check](https://github.com/mikitasazan/python-django-development-project-52/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/mikitasazan/python-django-development-project-52/actions)
+[![Hexlet check](https://github.com/mikitasazan/python-django-development-project-52/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/mikitasazan/python-django-development-project-52/actions/workflows/hexlet-check.yml)
 
-На практике узнаете о проектировании баз данных, PaaS, мониторинге ошибок, ORM, фреймворке Django, шаблонизации и Tailwind CSS.
+Веб-приложение для управления задачами: пользователи, статусы, метки,
+исполнители, фильтрация и контроль прав доступа.
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/python-django-development
-Как это должно работать: https://files.hexlet.app/a/0rkpse
+## Локальный запуск
 
-## Стек
-
-- Python
-
-## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Нужны Python 3.12+ и `uv`.
 
 ```bash
-git clone https://github.com/mikitasazan/python-django-development-project-52.git
-cd python-django-development-project-52
+uv run --python 3.12 --with-requirements requirements.txt python manage.py migrate
+SECRET_KEY=local-test-key DEBUG=True uv run --python 3.12 --with-requirements requirements.txt python manage.py runserver
 ```
 
-## Использование
+Приложение откроется на http://127.0.0.1:8000/.
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+## Проверки
 
----
+```bash
+SECRET_KEY=local-test-key DEBUG=True uv run --python 3.12 --with-requirements requirements.txt python manage.py test
+```
 
-<details>
-<summary>Автоматические тесты Хекслета</summary>
+## Технологии
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
-
-</details>
-
-## О Хекслете
-
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
+- Python
+- Django
+- SQLite для локальной разработки и PostgreSQL для production
+- django-filter
+- Tailwind CSS
