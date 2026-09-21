@@ -21,7 +21,7 @@ check:
 	$(PYTHON) python manage.py check
 
 lint:
-	$(PYTHON) flake8 .
+	$(PYTHON) --with flake8 flake8 .
 
 update-locale:
 	django-admin makemessages -l ru
@@ -33,9 +33,9 @@ test:
 	SECRET_KEY=local-test-key $(PYTHON) python manage.py test
 
 test-coverage:
-	SECRET_KEY=local-test-key $(PYTHON) coverage run --source='.' manage.py test task_manager
-	$(PYTHON) coverage html
-	$(PYTHON) coverage report
+	SECRET_KEY=local-test-key $(PYTHON) --with coverage coverage run --source='.' manage.py test task_manager
+	$(PYTHON) --with coverage coverage html
+	$(PYTHON) --with coverage coverage report
 
 req:
 	@true
